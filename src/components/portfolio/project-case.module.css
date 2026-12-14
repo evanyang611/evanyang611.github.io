@@ -3,6 +3,7 @@
 .titleButton svg { width:.68em; height:.68em; margin-inline-start:.42em; vertical-align:.06em; color:#686e73; transition:transform .18s; }
 .titleButton:hover { text-decoration:underline; text-underline-offset:.15em; text-decoration-thickness:1px; }
 .titleButton:hover svg { transform:translateX(2px); }
+.productLead { color:#151619; font-weight:600; }
 .siteLink { margin-top:auto; padding-top:18px; align-self:flex-start; display:inline-flex; align-items:center; gap:4px; font-size:12.5px; line-height:1.4; color:#686e73; text-decoration:none; }
 .siteLink:hover { color:#151619; text-decoration:underline; text-underline-offset:.2em; }
 .siteLink:focus-visible { outline:2px solid #2862a0; outline-offset:2px; }

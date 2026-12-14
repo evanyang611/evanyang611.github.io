@@ -11,6 +11,11 @@ import css from "./project-case.module.css";
 
 import EngineeringPlate from "./diagrams/EngineeringPlate";
 
+function splitLead(text: string): [string, string] | null {
+  const match = text.match(/^([^。]+。|.+?\.(?=\s))([\s\S]*)$/);
+  return match ? [match[1], match[2]] : null;
+}
+
 export default function ProjectCase({
   project,
   locale,
@@ -28,6 +33,7 @@ export default function ProjectCase({
   const view = project.view,
     v = copy.detail;
   const cid = "case-" + project.id;
+  const leadParts = splitLead(copy.product);
   const open = (button: HTMLButtonElement) => {
     const d = dialog.current;
     if (!d || d.open) return;
@@ -52,7 +58,16 @@ export default function ProjectCase({
             <Glyph name="arrow" />
           </button>
         </h4>
-        <p>{copy.product}</p>
+        <p>
+          {leadParts ? (
+            <>
+              <strong className={css.productLead}>{leadParts[0]}</strong>
+              {leadParts[1]}
+            </>
+          ) : (
+            copy.product
+          )}
+        </p>
         <a
           href={project.url}
           target="_blank"

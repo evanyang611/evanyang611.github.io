@@ -46,7 +46,8 @@ for (const [locale, home] of Object.entries(LOCALE_PATHS)) {
   for (const project of PROJECTS) {
     const article = html.split(`data-project-id="${project.id}"`)[1].split("</article>")[0];
     const item = copy.projects[project.id];
-    for (const field of ["title","product"]) assert.ok(article.includes(escape(item[field])));
+    const plainArticle = article.replace(/<[^>]+>/g, "");
+    for (const field of ["title","product"]) assert.ok(plainArticle.includes(escape(item[field])));
     assert.equal([...article.matchAll(/aria-haspopup="dialog"/g)].length, 2);
     assert.ok(article.includes(`<dialog id="case-${project.id}"`));
     assert.deepEqual([...article.matchAll(/data-view="([^"]+)"/g)].map(m => m[1]), [project.view, project.view]);
