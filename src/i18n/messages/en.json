@@ -1,159 +1,544 @@
 {
   "metadata": {
-    "title": "Evan Yang · AI Engineering & Products",
-    "description": "AI products and creative work for investors, developers, and anime, comics, and games fans. Selected projects by Evan Yang."
+    "title": "Evan Yang",
+    "description": "Evan Yang — Machine Learning Algorithms · LLM Applications · Independent Developer"
   },
   "nav": {
-    "label": "Portfolio navigation",
+    "skip": "Skip to content",
     "home": "Evan Yang portfolio home",
-    "work": "AI Agent",
-    "about": "About",
+    "label": "Main navigation",
+    "about": "About me",
+    "work": "Work",
     "contact": "Contact",
-    "language": "Choose language",
-    "aigc": "AIGC"
+    "language": "Choose a language"
   },
-  "hero": {
-    "lead": "Turning curiosity ",
-    "emphasis": "into useful products.",
-    "intro": "I'm Evan, an AI engineer and independent developer, exploring how technology can serve real needs.",
-    "action": "View work"
-  },
-  "ui": {
-    "skip": "Skip to work",
-    "openProject": "View {project} project details",
-    "projectImage": "Preview of {project}",
-    "close": "Close details",
-    "background": "Background",
-    "features": "Key features",
-    "approach": "Technical approach",
-    "links": "{project} links",
-    "previous": "Browse previous {section} previews",
-    "next": "Browse next {section} previews",
-    "scrollHint": "Scroll sideways to explore",
-    "enterSection": "Enter {section} details",
-    "previewRegion": "{section} horizontal previews",
-    "pauseScroll": "Pause {section} automatic scrolling",
-    "resumeScroll": "Resume {section} automatic scrolling",
-    "reducedMotion": "Automatic scrolling is off for reduced motion"
-  },
-  "about": {
-    "title": "About me",
+  "profile": {
+    "role": "Machine Learning Algorithms · LLM Applications · Independent Developer",
+    "location": "Shanghai, China",
     "paragraphs": [
-      "I'm based in Shanghai. I studied statistics at Beihang University, then pursued a master's degree in statistics at Columbia University. Since graduating, I've worked on AI algorithms, gradually moving from machine learning toward AI agents.",
-      "My earlier work focused on demand forecasting, operations research, and computer vision. More recently, I've worked on LLM applications, including model post-training, query understanding, tool calling, and LLM evaluation. Outside my day job, I build independent products to explore the full process from an idea, data, and algorithms to a working product."
+      "I’m based in Shanghai and hold a B.S. in Statistics from Beihang University and an M.S. in Statistics from Columbia University. Since graduating, I’ve worked on AI algorithms and their application in products. My focus has gradually shifted from data mining, time-series forecasting and computer vision to LLM applications and AI agents.",
+      "I spent five years at Meituan, first in shared mobility, where I helped build nationwide systems to rebalance shared bikes and manage parking. These systems improved how closely bike availability matched demand and helped city operations teams work more efficiently. I later moved into local services and helped develop Dianping’s AI assistant, which uses people’s preferences to recommend places and help them decide where to go.",
+      "Outside work, I build AI products independently for different audiences. My work on AI for investors grew out of the challenge of making sense of financial news and tracing the reasoning behind investment decisions. I built LogicDuo for event-driven research, the Luojilongxia API for financial event data, ForeArena for multi-agent investment research and Councia for verifiable forecasting. For creators and builders (AI for builders), I developed the Qimiao suite of editable tools to make video production, cover design, website building, slide creation and chord analysis more accessible.",
+      "My interest in anime and live music led me to build genchi.news for fellow fans (AI for ACGers). It brings together announcements from Japan and elsewhere in Asia, organizes show dates, ticket lottery windows and payment deadlines into a calendar, and lets fans ask questions about the details. I believe AI is expanding what each of us can do. Through my work, I hope to help more people overcome barriers of expertise and technical skill so they can explore, create and bring to life ideas that once seemed out of reach."
     ]
   },
-  "contact": {
-    "title": "Let's turn ideas into products.",
-    "description": "I'd love to exchange ideas about AI agents, algorithm engineering, and independent products—or discuss a concrete collaboration.",
-    "action": "Send an email"
-  },
-  "footer": {
-    "personal": "Personal site"
+  "work": {
+    "title": "Selected Work",
+    "index": "Browse projects by audience",
+    "open": "View case study",
+    "close": "Close",
+    "preview": "Product interface",
+    "hint": "Interface reconstruction. Explore the examples without submitting a task.",
+    "flow": "System architecture & engineering flow",
+    "about": "About the project",
+    "sample": "Sample",
+    "local": "Preview only",
+    "brand": "Qimiao",
+    "options": "Explore examples",
+    "example": "Example selected. You can explore another.",
+    "detailTitle": "Case study",
+    "storyLabels": {
+      "definition": "What it is",
+      "usage": "How it works & outcomes",
+      "strength": "Core strengths",
+      "tech": "Technical details"
+    }
   },
   "projects": {
     "logicduo": {
-      "summary": "AI-assisted investment research",
-      "background": "Investment information is scattered across news, announcements, and market discussions. LogicDuo brings information retrieval and LLM analysis into the everyday research workflow of individual investors, helping them organize information and research leads around the assets they follow.",
-      "features": [
-        "Find information about stocks, funds, and market themes.",
-        "Identify stock and fund names from uploaded or pasted watchlist screenshots.",
-        "Start exploring from market trends and frequently used themes."
-      ],
-      "approach": "Organize search around investors' information needs, then use LLMs to help interpret news, examine reasoning, and support research. The focus is on information organization, analysis workflows, and the everyday user experience.",
-      "linkLabels": [
-        "Visit LogicDuo"
-      ],
-      "title": "LogicDuo"
+      "title": "LogicDuo",
+      "product": "An event-driven asset attribution tool. Upload watchlist screenshots or search by name to review stock and fund news alongside price charts and source citations—powered by VLM OCR, cross-market asset resolution, and concurrent aggregation.",
+      "detail": {
+        "name": "LogicDuo",
+        "headline": "LogicDuo",
+        "lead": "Catch up on the news behind your watchlist.",
+        "field": "Search stocks or funds",
+        "action": "Add a watchlist image",
+        "story": {
+          "definition": "An event-driven asset attribution and watchlist monitoring workbench built around “news → instrument” tracing for individual investors.",
+          "usage": "Upload up to 8 brokerage watchlist or position screenshots, or search stocks and funds directly, to build a unified workspace combining K-line charts, past and upcoming event timelines, fund holding links, relative market performance, and one-click source verification.",
+          "strength": "Bridges the gap between price apps that lack context and noisy news feeds: turns raw screenshots into structured watchlists in seconds across A-shares, HK, US, and funds, with every event traceable back to its original reporting.",
+          "tech": "Screenshot recognition runs on Volcengine Ark VLM with a stripped output schema (omitting redundant null fields), cutting completion tokens from ~480 to ~185 and reducing average latency from ~4.6s to ~2.8s. A canonical resolver expands ticker aliases and exchange prefixes into unified IDs (such as cn:SSE.600519) with HIGH/MEDIUM/LOW confidence tiers. Express 5 fans out across six upstreams (events, real-time quotes, fund holdings, peer registry), while Next.js 16 + ECharts sync guest localStorage lists into PostgreSQL workspaces."
+        },
+        "choices": [
+          "Gold",
+          "Technology",
+          "Funds"
+        ],
+        "steps": [
+          {
+            "title": "Multimodal input",
+            "body": "Accepts up to 8 watchlist/position screenshots or direct stock and fund keyword search."
+          },
+          {
+            "title": "OCR & resolution",
+            "body": "Compact VLM schema cuts latency; alias expansion maps hits to canonical IDs and confidence."
+          },
+          {
+            "title": "Six-upstream fan-out",
+            "body": "Express 5 concurrently queries events, K-line quotes, fund holdings, and peer benchmarks."
+          },
+          {
+            "title": "Linked views & sync",
+            "body": "ECharts links K-lines with event markers, backed by localStorage and PostgreSQL sync."
+          }
+        ],
+        "nav": [
+          "Sign in",
+          "Register"
+        ],
+        "details": [
+          "Gold",
+          "Technology",
+          "Funds"
+        ]
+      }
+    },
+    "luojilongxia-api": {
+      "title": "Luojilongxia API",
+      "product": "A financial event data API for developers and quant research. Query structured market events and daily price bars by asset directly from scripts or Agents—built on multi-source event extraction, clustering, and a Redis rate-limited gateway.",
+      "detail": {
+        "name": "Luojilongxia API",
+        "headline": "How do events move markets?",
+        "lead": "From public reporting to queryable market events.",
+        "field": "Query instruments and events",
+        "action": "Inspect sample response",
+        "story": {
+          "definition": "Structured financial event and daily price-bar API infrastructure for developers, quant researchers, and AI Agents.",
+          "usage": "Using an API key, developers query read-only REST endpoints (recent-events, instrument-events, instrument-daily-bars) by canonical asset ID to fetch deduplicated market events, linked assets, and up to 400 calendar days of daily OHLC JSON directly inside research scripts or Agent tools.",
+          "strength": "Distills fragmented, duplicated financial reporting into a computable, deduplicated event graph with asset weights and source citations—paired with production-grade rate limiting, concurrency isolation, and anomaly alerts at the gateway.",
+          "tech": "The upstream News Event Engine splits articles via a 3-way rule router (short-news events, long-form causal analysis into logic_pool, and noise drop), runs Descriptor bucket micro-clustering, and adjudicates merge / new_event / same_story_new_phase against the active event pool before an async enrich_relation_daemon builds the event-instrument graph alongside an independent daily OHLC store. The Express + Prisma + Redis gateway enforces per-key daily budgets (9,500 req/day), atomic concurrency leases, per-route RPM limits, key-isolated caches, and 60s multi-egress IP detection (provider_notice)."
+        },
+        "choices": [
+          "Recent events",
+          "By instrument",
+          "Daily bars"
+        ],
+        "steps": [
+          {
+            "title": "Ingest & 3-way split",
+            "body": "Streams multi-source news and routes short news, long analysis, and noise to cut wasted LLM calls."
+          },
+          {
+            "title": "Cluster & adjudicate",
+            "body": "Extracts briefs and causal chains, then runs Descriptor clustering and 3-state pool matching."
+          },
+          {
+            "title": "Graph & daily bars",
+            "body": "Async daemon enriches event-asset links while daily OHLC bars index by market and date."
+          },
+          {
+            "title": "Redis gateway API",
+            "body": "Enforces per-key budgets, atomic concurrency semaphores, and key-isolated JSON endpoints."
+          }
+        ],
+        "nav": [
+          "API docs",
+          "Dashboard"
+        ],
+        "details": [
+          "Recent events",
+          "By instrument",
+          "Daily bars"
+        ]
+      }
     },
     "forearena": {
       "title": "ForeArena",
-      "summary": "Scheduled multi-agent investment research",
-      "background": "ForeArena follows investment targets through recurring research. Independent AI agents examine market information and compare perspectives, with traceable briefings delivered on a chosen schedule.",
-      "features": [
-        "Choose official or custom targets and set a research schedule.",
-        "Compare market drivers, recent changes, future scenarios, and agent views.",
-        "Receive briefings in your account, by email, and through a read-only API."
-      ],
-      "approach": "Schedule research around each target and its market calendar. Combine independent agent results while keeping sourced facts, scenario judgments, agreements, disagreements, and report versions distinct.",
-      "linkLabels": [
-        "Visit ForeArena"
-      ]
-    },
-    "qimiao": {
-      "title": "Qimiao Productivity",
-      "summary": "Online AI tools and local Skills",
-      "background": "Everyday needs become focused tools that people can use directly. Browser workbenches handle online tasks, while selected capabilities are delivered as local Skill packages, building a reusable body of execution knowledge.",
-      "features": [
-        "Find tools by the concrete task you want to complete.",
-        "Use online workbenches and download selected local Skills.",
-        "Track tasks, preview results, and download delivered files."
-      ],
-      "approach": "Tool definitions, recipes, and a shared runtime separate product content from execution. Task, file, account, and billing infrastructure are reused so individual tools can evolve independently.",
-      "linkLabels": [
-        "Visit Qimiao Productivity"
-      ]
-    },
-    "genchi": {
-      "summary": "Live-event discovery in Japan & Asia",
-      "background": "Live-event information is scattered across artist websites, project announcements, and ticketing platforms. Performance dates and ticket-sale schedules are often published separately. Genchi organizes this material into a place to discover events, search for information, and plan a schedule.",
-      "features": [
-        "Discover Anisong, J-POP, and other live events through artists and projects you enjoy.",
-        "Browse listed events and schedules by region, event type, and date.",
-        "Use multilingual browsing, guides, and connection points for AI assistants."
-      ],
-      "approach": "Organize events, individual performances, and key milestones into information that can be updated over time, then present it through discovery pages, calendars, and AI question-and-answer interfaces. Keep sources, dates, and event details connected to help people move from an interest to an actual trip.",
-      "linkLabels": [
-        "Visit Genchi.news"
-      ],
-      "title": "Genchi.news"
-    }
-  },
-  "themes": {
-    "investors": "Turn information into research leads, and explore different perspectives.",
-    "developers": "Turn ideas into useful tools, and tools into reusable capabilities.",
-    "acgers": "Connect your interests with live events worth experiencing."
-  },
-  "gallery": {
-    "metadata": {
-      "title": "AIGC Gallery · Evan Yang",
-      "description": "An exhibition space for Evan Yang’s AI-created images, videos, and music."
-    },
-    "title": "AIGC Gallery",
-    "intro": "Exploring creative possibilities with AI, through images, moving pictures, and sound.",
-    "preview": "A growing creative space for images, videos, and music.",
-    "enter": "Enter the gallery",
-    "back": "Back to portfolio",
-    "skip": "Skip to the exhibitions",
-    "navigation": "Exhibition navigation",
-    "empty": "Works to be exhibited",
-    "download": "Download artwork",
-    "categories": {
-      "images": {
-        "title": "Images",
-        "description": "Where visual ideas and imagination meet."
-      },
-      "videos": {
-        "title": "Videos",
-        "description": "Stories and ideas unfolding over time."
-      },
-      "music": {
-        "title": "Music",
-        "description": "Another way of expressing ideas, through sound."
+      "product": "A recurring multi-AI investment briefing platform. Pick an asset and cadence to receive week-ahead AI research and compare stance shifts against market closes—driven by market calendars, parallel agents, and strict time-cutoff checks.",
+      "detail": {
+        "name": "ForeArena",
+        "headline": "A research team for one asset",
+        "lead": "Recurring multi-agent briefings on the week ahead.",
+        "field": "Choose an asset",
+        "action": "Explore the briefing",
+        "story": {
+          "definition": "A recurring multi-AI financial research briefing and realized performance tracking platform.",
+          "usage": "Choose target assets (such as Gold, Crude Oil, or Bitcoin), research cadence, and an Agent roster; each cycle delivers a structured edition covering the main thesis, 24-hour deltas, week-ahead scenarios, and per-agent positions, with cross-edition diffs and simulated equity curves.",
+          "strength": "Solves both one-off chat amnesia and hidden lookahead bias in pre-market backtesting: multiple heterogeneous AIs track the same asset over time in immutable editions, letting readers verify which new evidence shifted a stance against market closes.",
+          "tech": "A FastAPI scheduler triggers leased runs against asset-specific calendars (24×7 crypto vs. US Eastern pre-market windows) and neutral bps thresholds with automatic failover. On an isolated Agent host with zero public ports, Pull Runtime V3 long-polls tasks and runs Codex, Claude, Kimi, DeepSeek Harness, Gemini, Grok, and Perplexity adapters under per-account host locks. An as_of guard rejects any source published after the cutoff (published_at ≤ as_of), keeping pre-market forecasts and equity curves leakage-free."
+        },
+        "choices": [
+          "Gold",
+          "Crude oil",
+          "Bitcoin"
+        ],
+        "steps": [
+          {
+            "title": "Calendar & roster",
+            "body": "Combines asset subscriptions, market calendars, and neutral bps thresholds into run windows."
+          },
+          {
+            "title": "Leases & time guard",
+            "body": "Manages attempt leases and failovers while rejecting any citation newer than question as_of."
+          },
+          {
+            "title": "Isolated Pull Runtime",
+            "body": "Outbound long-poll worker runs CLI and search adapters concurrently under host-level locks."
+          },
+          {
+            "title": "Editions & equity",
+            "body": "Archives theses, 24h deltas, scenarios, and agent positions with realized equity tracking."
+          }
+        ],
+        "nav": [
+          "Markets",
+          "Agent rankings"
+        ],
+        "details": [
+          "Underlying thesis",
+          "24-hour changes",
+          "Week-ahead scenarios",
+          "Agent positions"
+        ]
       }
     },
-    "openImage": "Enlarge image: {description}",
-    "imageViewer": "Image preview",
-    "closeImage": "Close image",
-    "zoomIn": "View original size",
-    "zoomOut": "Fit to window"
-  },
-  "agents": {
-    "metadata": {
-      "title": "AI Agent · Evan Yang",
-      "description": "AI products for investors, developers, and ACG fans."
+    "councia": {
+      "title": "Councia",
+      "product": "A multi-AI independent council and verifiable forecasting platform. Gathers independent reasoning and citations from leading AIs to surface consensus, dissent, and resolved prediction scores—built on parallel multi-agent inference and Brier scoring.",
+      "detail": {
+        "name": "Councia",
+        "headline": "AI councils for questions that matter",
+        "lead": "Compare sources, positions and disagreements.",
+        "field": "Search or ask a question",
+        "action": "Browse reports",
+        "story": {
+          "definition": "A question-driven multi-AI independent council and verifiable forecasting platform.",
+          "usage": "Ask a question in natural language or pick a reference topic from Polymarket / Kalshi; Question Studio normalizes it into 2–6 mutually exclusive options and dispatches 3, 6, or 10 selected AIs in parallel, producing a cited report of stances, probabilities, and counter-arguments—with objective scoring once predictions resolve.",
+          "strength": "Refuses single-model hedging or neutral dodges: every AI must commit to a canonical option with verifiable citations (and calibrated probabilities for predictions), re-runs create immutable revisions to track evolving views, and only objectively resolved predictions are scored.",
+          "tech": "Question Studio normalizes prompts into canonical English + Chinese translations, validates 365-day resolution rules, and runs prompt-injection checks. Backend and Agent hosts are credential-isolated (15-min one-time enrollment tokens exchanged for 0600 credentials) across 17 registered agents via Pull Runtime V3. Resolved predictions are scored by averaging versions per question and weighting questions equally into Brier Scores (0–100 index). Billing uses an integer USD-cents ledger (zero charge on failed/cancelled runs, 65% creator revenue splits, idempotent Stripe/Alipay webhooks)."
+        },
+        "choices": [
+          "All",
+          "Open questions",
+          "Predictions"
+        ],
+        "steps": [
+          {
+            "title": "Question Studio",
+            "body": "Normalizes 2–6 options, bilingual text, resolution rules, and prompt-injection checks."
+          },
+          {
+            "title": "Isolated council",
+            "body": "17 credential-isolated agents research in parallel and submit stances plus probability distributions."
+          },
+          {
+            "title": "Immutable reports",
+            "body": "Freezes stances, probabilities, and citations into versioned revisions; open questions compare views."
+          },
+          {
+            "title": "Brier score & ledger",
+            "body": "Scores resolved predictions on a 0–100 index; integer USD-cents ledger handles 65% creator splits."
+          }
+        ],
+        "nav": [
+          "Discover",
+          "Reports"
+        ],
+        "details": [
+          "All",
+          "Open questions",
+          "Predictions"
+        ]
+      }
     },
-    "intro": "Exploring how AI can serve real needs, from investment research to developer tools and discovering live events.",
-    "preview": "AI products for investors, developers, and ACG fans."
+    "video": {
+      "title": "Video Workbench",
+      "product": "An editable-project AI motion video workbench. Choose from 42 style templates to turn your own topic and assets into a styled video with retained source code—powered by Agent scene codegen, voiceover timing sync, and headless frame rendering.",
+      "detail": {
+        "name": "Video Workbench",
+        "headline": "Turn your topic into a film",
+        "lead": "Choose from 42 animation styles and rebuild the scenes around your material.",
+        "field": "What would you like to explain?",
+        "action": "Use this template",
+        "story": {
+          "definition": "An editable-codebase AI motion video production workbench.",
+          "usage": "Pick from 42 animation style templates (3D one-take, kinetic typography, SVG motion, etc.) and supply your topic, source material, and narration brief; the workbench generates storyboards, voiceovers, and preview keyframes, then renders HD MP4s, posters, synced captions, and full editable source.",
+          "strength": "Unlike unpredictable gacha-style AI video generators, every frame is deterministically rendered from real editable code—keeping typography crisp, shot pacing locked to voiceover duration, and allowing targeted per-shot revisions without starting over.",
+          "tech": "Each job isolates a template copy where an Agent rewrites scenes under a strict deterministic create({canvas, root, THREE, capture}) / render(t, data) protocol (no network or Node APIs). TTS voiceovers are content-hash cached and actual audio durations drive shot timing. Headless Chromium captures 1280×720 frames for multimodal keyframe review and explicit approval (edits invalidate prior sign-offs) before FFmpeg muxing, full null-decode verification (ffmpeg -f null -), and SHA-256 archiving."
+        },
+        "choices": [
+          "3D one-take",
+          "Kinetic type",
+          "SVG motion"
+        ],
+        "steps": [
+          {
+            "title": "Template isolation",
+            "body": "Copies one of 42 Three.js, kinetic type, or SVG templates into a per-task workspace."
+          },
+          {
+            "title": "Codegen & TTS timing",
+            "body": "Rewrites deterministic render(t, data) scenes and aligns shot pacing to hash-cached TTS duration."
+          },
+          {
+            "title": "Headless capture & QA",
+            "body": "Chromium renders 1280×720 keyframes for multimodal legibility and audio-sync approval."
+          },
+          {
+            "title": "FFmpeg verify & export",
+            "body": "Runs full null-decode verification and delivers MP4, SRT captions, SHA-256, and editable source."
+          }
+        ],
+        "nav": [
+          "Templates",
+          "How it works"
+        ],
+        "details": [
+          "3D one-take",
+          "Kinetic type",
+          "SVG motion"
+        ]
+      }
+    },
+    "xhs-cover": {
+      "title": "Xiaohongshu Cover Studio",
+      "product": "A reference-driven vertical cover generator and editor for Xiaohongshu. Matches layouts to your title or web link and supports multi-turn refinements—combining 48D visual retrieval, live page grounding, and reference-guided image editing.",
+      "detail": {
+        "name": "Cover Studio",
+        "headline": "Give your story a cover",
+        "lead": "Choose a composition and palette, then bring your own title.",
+        "field": "Describe your cover",
+        "action": "Choose a reference",
+        "story": {
+          "definition": "A reference-driven 3:4 vertical cover generation and multi-turn local editing studio for Xiaohongshu.",
+          "usage": "Enter a topic or paste a target web link, choose a matched layout/palette reference (or upload your own), and generate a crisp portrait PNG cover with Chinese headlines—then refine specific details across multi-turn edits while comparing saved versions.",
+          "strength": "Solves random composition, garbled text, and full-image drift in pure text-to-image tools: grounds copy in live web facts first, locks composition with real reference pixels, and reads back the prior bitmap during edits to preserve layout.",
+          "tech": "The reference catalog pairs layout, palette, and text-zone annotations with pixel statistics in a 48-dimensional TF-IDF + LSA index. For URLs, browser tools read the live page to extract verified copy, then bind reference pixels (referenced_image_paths) with structured briefs into native 3:4 ImageGen (forbidding HTML/SVG substitutes). Revisions are registered upon disk verification, and iterative edits read back the prior PNG via file_read into ImageGen edit mode."
+        },
+        "choices": [
+          "Grid notes",
+          "Bold type",
+          "Photo collage"
+        ],
+        "steps": [
+          {
+            "title": "48D visual retrieval",
+            "body": "Encodes cover annotations and pixel stats into a 48-dimensional TF-IDF + LSA search index."
+          },
+          {
+            "title": "Page read & binding",
+            "body": "Reads target pages for verified copy and binds Top-K reference pixels or user uploads."
+          },
+          {
+            "title": "Native PNG render",
+            "body": "Generates 3:4 portrait bitmaps via native ImageGen and registers verified disk outputs."
+          },
+          {
+            "title": "Iterative read-back",
+            "body": "Reads prior PNG revisions with targeted edit instructions to produce consistent vN+1 covers."
+          }
+        ],
+        "nav": [
+          "Templates",
+          "Walkthrough"
+        ],
+        "details": [
+          "Interview notes",
+          "Weekend reading",
+          "City walks"
+        ]
+      }
+    },
+    "vibe-coding": {
+      "title": "Vibe Coding Library",
+      "product": "An interactive front-end design template library for live preview and customization. Curates 100 polished site designs you can test, tailor with your own copy, and download as offline-ready source—built on deconstructed design systems, Agent editing, and static safety checks.",
+      "detail": {
+        "name": "Vibe Coding",
+        "headline": "A starting point for every idea",
+        "lead": "Filter by use, style or palette and open a working demo.",
+        "field": "Search by style or use",
+        "action": "Preview template",
+        "story": {
+          "definition": "An interactive front-end design template library for live preview, lightweight customization, and offline source export.",
+          "usage": "Filter 100 polished site templates by audience, visual style, and palette, test real responsive demos right in the browser, then provide your brand and copy to export a single-file offline HTML page alongside the full template source kit.",
+          "strength": "Avoids generic three-column AI boilerplate and fragile external CDNs: preserves the typography scale and interaction DNA of 100 reference designs while delivering zero-dependency output that runs offline and stays easy to extend locally.",
+          "tech": "100 reference sites are deconstructed into standalone frontend-template-packages locked by manifest.json + releaseSha256 and guarded against symlinks or oversized files (≤180 KB/file, ≤250 KB total). After Agent customization, a Cheerio HTML/CSS AST validator blocks any external src, href, srcset, or @import and enforces a ≤1 MB cap before fflate bundles index.html, template-source/, and a customization guide."
+        },
+        "choices": [
+          "Brand studio",
+          "Fintech",
+          "Consumer brand"
+        ],
+        "steps": [
+          {
+            "title": "100 design packages",
+            "body": "Deconstructs 100 reference sites into standalone front-end kits locked with releaseSha256."
+          },
+          {
+            "title": "Demo & light edit",
+            "body": "Filters and previews live demos; Agent customizes copy and palette without losing design DNA."
+          },
+          {
+            "title": "Cheerio AST gate",
+            "body": "Statically rejects external assets, @import, or oversized payloads before packaging."
+          },
+          {
+            "title": "Offline HTML & kit",
+            "body": "fflate bundles a zero-dependency index.html alongside the complete template-source/ directory."
+          }
+        ],
+        "nav": [
+          "100 templates",
+          "Import a site"
+        ],
+        "details": [
+          "Studio",
+          "Infrastructure",
+          "Brand"
+        ]
+      }
+    },
+    "chords": {
+      "title": "AI Chord Analysis",
+      "product": "An AI chord recognition and multi-track transcription tool for music practice. Upload a song to follow synced chords and solo or export piano, guitar, bass, and drum MIDIs—combining 6-stem separation, multi-instrument transcription, and local MLX chord recognition.",
+      "detail": {
+        "name": "Chord Analysis",
+        "headline": "AI Chord Analysis",
+        "lead": "Upload a song to follow the chords and listen by track.",
+        "field": "Choose an MP3 file",
+        "action": "Analyze song",
+        "story": {
+          "definition": "An AI chord recognition and 4-track transcription tool built for musicians and practice sessions.",
+          "usage": "Upload any MP3 song to follow highlighted chords synced to the original playback clock, switch between original mix, stems, and chords, and solo, mute, loop sections, or download individual MIDI tracks for piano, guitar, bass, and drums.",
+          "strength": "Separates muddy full mixes into clean per-instrument stems while combining direct audio chord decoding with beat-grid and MIDI cross-checking—balancing transcription precision for practice with stable, readable song-wide harmony.",
+          "tech": "Input MP3s are fingerprinted (SHA-256) and decoded to 44.1 kHz stereo PCM, then split by BS-RoFormer-SW (overlap=4) into 6 stems whose 5 non-vocal tracks sum into an instrumental track. Two paths run in parallel: Transkun (piano), Tsumugi (guitar_v1_5 / bass_v2), and ADTOF (44.1 kHz mono drums) transcribe 4 MIDIs, while local Apple Silicon MLX (MERT-v2-FullSong + SheetSage2) decodes timed chord events directly from the backing track—cross-checked by Beat This! + BACHI and a ≤0.15s duration tolerance guard before synced playback."
+        },
+        "choices": [
+          "Original",
+          "Tracks",
+          "Chords"
+        ],
+        "steps": [
+          {
+            "title": "6-stem & backing sum",
+            "body": "Hashes MP3 and runs BS-RoFormer-SW to isolate six stems plus a 5-track instrumental mix."
+          },
+          {
+            "title": "4-track AMT",
+            "body": "Transkun, Tsumugi (guitar_v1_5 / bass_v2), and ADTOF transcribe piano, guitar, bass, and drums."
+          },
+          {
+            "title": "MLX chord decoding",
+            "body": "MERT-v2 + SheetSage2 decode chords from the backing track, cross-checked via Beat This! + BACHI."
+          },
+          {
+            "title": "Validate & sync play",
+            "body": "Verifies source hash and ≤0.15s tolerance, merging intervals for synced multi-track playback."
+          }
+        ],
+        "nav": [
+          "About this tool",
+          "Recent projects"
+        ],
+        "details": [
+          "Original",
+          "Tracks",
+          "Chords"
+        ]
+      }
+    },
+    "ppt": {
+      "title": "Presentation Studio",
+      "product": "An AI presentation generator built for native editable decks. Turns raw material into a slide-by-slide outline and fully editable PPTX files with previews and speaker notes—using native master XML slot parsing, native object synthesis, and per-slide layout QA.",
+      "detail": {
+        "name": "Presentation Studio",
+        "headline": "Give your ideas a presentation",
+        "lead": "Choose a template, review the outline and build from your material.",
+        "field": "What will you present?",
+        "action": "Explore the slides",
+        "story": {
+          "definition": "An AI presentation studio committed to native editable PowerPoint objects and automated layout QA.",
+          "usage": "Provide a presentation topic or raw source material, confirm the slide-by-slide outline and visual style, and receive a fully editable PPTX deck (with editable text, tables, and charts), per-slide PNG previews, a reference PDF, and speaker notes.",
+          "strength": "Refuses to fake slides by pasting flat raster images—every word, table, and chart stays directly editable in PowerPoint or Keynote, while automated geometric and contrast checks eliminate text overflow, overlap, and illegible sizing.",
+          "tech": "Web research operates under strict turn budgets (≤4 searches, ≤8 page reads) to ground a persisted outline. Visual style indexing pairs with direct OOXML master XML parsing to read slot IDs and true character/line capacities (matching CJK font metrics). After synthesizing native PowerPoint objects, automated geometric QA checks actual font sizes, bounding-box overflow, and contrast per slide, triggering targeted local repair before rendering PNGs and PDF directly from the delivered PPTX."
+        },
+        "choices": [
+          "Annual review",
+          "Business plan",
+          "Editorial"
+        ],
+        "steps": [
+          {
+            "title": "Budgeted brief",
+            "body": "Collects verified facts within search/read budgets into a persisted outline and speaker notes."
+          },
+          {
+            "title": "OOXML slot parsing",
+            "body": "Selects visual style and reads native master XML slot IDs and capacity bounds."
+          },
+          {
+            "title": "Synthesis & QA loop",
+            "body": "Generates native editable objects and checks bounds, font sizes, and contrast with local repair."
+          },
+          {
+            "title": "PPTX & rendering",
+            "body": "Delivers editable PPTX with notes and licenses, then renders per-slide PNGs and PDF."
+          }
+        ],
+        "nav": [
+          "Templates",
+          "Inside the deck"
+        ],
+        "details": [
+          "The year in review",
+          "From idea to plan",
+          "Independent editions"
+        ]
+      }
+    },
+    "genchi": {
+      "title": "genchi.news",
+      "product": "A live-event intelligence calendar and Q&A assistant for Japan and Asia. Organizes scattered notices into clear show dates, lottery windows, and payment deadlines with source-cited answers—powered by distributed ingestion, glossary-guided LLMs, and RAG.",
+      "detail": {
+        "name": "genchi.news",
+        "headline": "See you at the next show",
+        "lead": "Live-event information for fans and their AI assistants.",
+        "field": "Ask about a show or ticket deadline",
+        "action": "Open the calendar",
+        "story": {
+          "definition": "A high-precision live-event intelligence calendar and source-cited Q&A platform for Japan and Asia.",
+          "usage": "Browse an event calendar that separates show dates, lottery windows, and payment deadlines, subscribe to a 90-day .ics feed, or ask the AI assistant about tour rounds, venues, and eligibility—with every answer linked back to official notices.",
+          "strength": "Tackles multi-round Japanese ticket lotteries, strict payment cutoffs, and conflicting sources—preserving exact date precision (never fabricating timestamps for DATE/TBD notices), routing conflicts to human review, and falling back to full-text search if models fail.",
+          "tech": "A PostgreSQL lease controller schedules distributed AllFeeds workers and a private authenticated Camoufox browser adapter behind fail-closed SSRF guards. Normalization injects glossary_prompt() into every LLM extraction call, separating shows and ticket stages under strict TIME (IANA timezone), DATE, and TBD contracts, and routing entity/date conflicts to a review queue preserving editor overrides. Three-schema isolation (allfeeds / genchi / genchi_private) serves no-store Next.js 15 calendars and RAG Q&A with Prisma SearchDocument read-only fallback."
+        },
+        "choices": [
+          "Performances",
+          "Ticket lotteries",
+          "Payment deadlines"
+        ],
+        "steps": [
+          {
+            "title": "Leased ingest",
+            "body": "PostgreSQL lease controller and private Camoufox archive versioned notices in allfeeds."
+          },
+          {
+            "title": "Glossary & precision",
+            "body": "glossary_prompt() splits shows and ticket stages under strict TIME / DATE / TBD contracts."
+          },
+          {
+            "title": "Matching & review",
+            "body": "Matches artists and venues across sources, routing conflicting candidates to editor review."
+          },
+          {
+            "title": "3-DB API & RAG",
+            "body": "Isolated Product API serves no-store calendars, 90d .ics feeds, and fallback-ready RAG."
+          }
+        ],
+        "nav": [
+          "Discover",
+          "Calendar"
+        ],
+        "details": [
+          "Performances",
+          "Ticket lotteries",
+          "Payment deadlines"
+        ]
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "body": "Open to conversations on AI Agent architecture, LLM application algorithms, and full-stack AI engineering roles."
   }
 }

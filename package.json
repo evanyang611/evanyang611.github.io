@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 8071",
-    "build": "next build",
-    "build:pages": "next build",
+    "build": "next build && node scripts/legacy-entries.mjs",
+    "build:pages": "npm run build",
     "preview": "python3 -m http.server 8071 --bind 127.0.0.1 --directory out",
     "lint": "eslint",
     "i18n:check": "node scripts/check-i18n.mjs",
     "test:locale": "node --test tests/locale-preference.test.mjs",
+    "check:dialogs": "node tests/case-dialogs.mjs",
     "check:export": "node scripts/check-export.mjs"
   },
   "dependencies": {
-    "next": "16.4.0",
+    "next": "^16.5.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -22,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.0",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^5"
   }
 }

@@ -1,14 +1,13 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import { LOCALES as locales } from "../src/i18n/config.ts";
+import { MESSAGES as messages } from "../src/i18n/messages.ts";
 import { PROJECTS, THEMES } from "../src/content/projects.ts";
 
-const locales = ["zh-CN", "zh-TW", "en", "ja"];
-const messages = Object.fromEntries(locales.map(locale => [locale, JSON.parse(fs.readFileSync(new URL(`../src/i18n/messages/${locale}.json`, import.meta.url), "utf8"))]));
 function entries(value, path = "") {
   if (typeof value === "string") return [[path, value]];
   return Object.entries(value).flatMap(([key, child]) => entries(child, `${path}.${key}`));
 }
-const baseline = entries(messages["zh-CN"]);
+const baseline = entries(messages["zh-Hans"]);
 for (const locale of locales) {
   const translated = entries(messages[locale]);
   assert.deepEqual(translated.map(([key]) => key), baseline.map(([key]) => key), `${locale}: translation structure or array lengths differ`);
@@ -17,12 +16,16 @@ for (const locale of locales) {
     assert.ok(value.trim(), `${locale}: empty ${key}`);
     assert.deepEqual(value.match(/\{\w+\}/g) ?? [], baseline[i][1].match(/\{\w+\}/g) ?? [], `${locale}: damaged placeholder ${key}`);
   }
-  for (const project of PROJECTS) {
-    assert.equal(messages[locale].projects[project.id].linkLabels.length, project.links.length, `${locale}: ${project.id} link labels differ`);
-    assert.ok(messages[locale].projects[project.id].title, `${locale}: ${project.id} title missing`);
+  assert.deepEqual(Object.keys(messages[locale].projects), PROJECTS.map(p => p.id));
+  for (const { id } of PROJECTS) {
+    const item = messages[locale].projects[id];
+    assert.ok(item.title.trim() && item.product.trim());
+    const v = item.detail;
+    assert.equal(v.steps.length, 4);
+    assert.equal(v.choices.length, 3);
+    assert.ok(["definition", "usage", "strength", "tech"].every(k => v.story[k]?.trim()) && v.steps.every(s => s.title.trim() && s.body.trim()));
   }
-  assert.ok(!JSON.stringify(messages[locale].projects.forearena).includes("COUNCIA"), `${locale}: incorrect ForeArena product returned`);
-  for (const theme of THEMES) assert.ok(messages[locale].themes[theme.id], `${locale}: ${theme.id} description missing`);
-  assert.ok(!("writing" in messages[locale].nav), `${locale}: removed blog navigation returned`);
-  console.log(`${locale}: ${translated.length} nonempty translated strings; project/feature/link coverage complete`);
+  assert.equal(messages[locale].profile.paragraphs.length, 4);
+  console.log(`${locale}: ${translated.length} translated strings, ${PROJECTS.length} complete project cases`);
 }
+assert.deepEqual(THEMES.map(theme => theme.title), ["AI for investors", "AI for builders", "AI for ACGers"]);

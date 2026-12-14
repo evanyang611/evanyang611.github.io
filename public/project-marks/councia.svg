@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">COUNCIA</title>
+  <desc id="desc">Four independent perspectives forming one complete circle.</desc>
+  <g fill="none" stroke-linecap="round" stroke-width="8.5">
+    <path d="M36.99 8.52A24 24 0 0 1 55.48 27.01" stroke="#F29A4A"/>
+    <path d="M55.48 36.99A24 24 0 0 1 36.99 55.48" stroke="#12A5A1"/>
+    <path d="M27.01 55.48A24 24 0 0 1 8.52 36.99" stroke="#7654C6"/>
+    <path d="M8.52 27.01A24 24 0 0 1 27.01 8.52" stroke="#247AF2"/>
+  </g>
+</svg>

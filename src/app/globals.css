@@ -1,13 +1,14 @@
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 32px; scrollbar-gutter: stable; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 16px); scrollbar-gutter: stable; }
 body { margin: 0; background: #fff; color: #111; }
 button, select { font: inherit; }
 a { color: inherit; }
 :root {
+  --header-height: 82px;
   --font-body: "Portfolio Sans", "Portfolio CJK", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-display: "Portfolio CJK", "Portfolio Sans", sans-serif;
 }
-html[lang="zh-TW"] {
+html[lang="zh-Hant"] {
   --font-body: "Portfolio Sans", "Portfolio TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-display: "Portfolio TC", "Portfolio Sans", sans-serif;
 }
@@ -17,3 +18,6 @@ html[lang="ja"] {
   --font-display: "Portfolio JP", "Portfolio Sans", sans-serif;
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (max-width: 720px) { :root { --header-height: 64px; } }
+@media (max-width: 540px) { :root { --header-height: 87px; } }

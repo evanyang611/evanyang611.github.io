@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">ForeArena</title>
+  <desc id="description">Six differently colored Agent paths form an arena around an oracle eye and its predicted outcome.</desc>
+  <path d="M32 4 55 17.5v29L32 60 9 46.5v-29L32 4Z" fill="#0B1120" stroke="#26334D" stroke-linejoin="round" stroke-width="5"/>
+  <g>
+    <path d="M32 3.4 56.4 17.7 53.6 19.3 32 6.6Z" fill="#6FFFD2"/>
+    <path d="M56.4 17.7v28.6l-2.8-1.6V19.3Z" fill="#53D7FF"/>
+    <path d="m56.4 46.3-24.4 14.3v-3.2l21.6-12.7Z" fill="#5A8CFF"/>
+    <path d="M32 60.6 7.6 46.3l2.8-1.6L32 57.4Z" fill="#8A6CFF"/>
+    <path d="M7.6 46.3V17.7l2.8 1.6v25.4Z" fill="#FF7B89"/>
+    <path d="M7.6 17.7 32 3.4v3.2L10.4 19.3Z" fill="#F4B860"/>
+  </g>
+  <path d="M19.5 32c3.6-5.5 7.7-8.2 12.5-8.2s8.9 2.7 12.5 8.2c-3.6 5.5-7.7 8.2-12.5 8.2S23.1 37.5 19.5 32Z" fill="#0D1627" stroke="#F4F7FF" stroke-linejoin="round" stroke-width="1.9"/>
+  <path d="m32 27.2 4.8 4.8-4.8 4.8-4.8-4.8Z" fill="#6FFFD2"/>
+</svg>

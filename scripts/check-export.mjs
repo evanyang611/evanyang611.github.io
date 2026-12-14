@@ -1,82 +1,76 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";
-import { AIGC_ARTWORKS, AIGC_CATEGORIES } from "../src/content/aigc.ts";
-import { PROJECTS, THEMES } from "../src/content/projects.ts";
+import { LOCALE_PATHS } from "../src/i18n/config.ts";
+import { MESSAGES } from "../src/i18n/messages.ts";
+import { PROJECTS, THEMES, markFor } from "../src/content/projects.ts";
 
-assert.equal(PROJECTS.find(project => project.id === "forearena").links[0].href, "https://forearena.com/", "ForeArena must link to the user-selected product");
 const root = new URL("../out/", import.meta.url);
-const languages = {"zh-CN": "", "zh-TW": "zh-TW/", en: "en/", ja: "ja/"};
-assert.equal(new Set(AIGC_ARTWORKS.map(work => work.id)).size, AIGC_ARTWORKS.length, "artwork IDs must be unique");
-for (const work of AIGC_ARTWORKS) {
-  assert.ok(AIGC_CATEGORIES.includes(work.kind), `${work.id}: unsupported media kind`);
-  assert.ok(work.src.startsWith("/aigc/"), `${work.id}: media must use the gallery asset directory`);
-  assert.ok(fs.existsSync(new URL(work.src.slice(1), root)), `${work.id}: exported media missing`);
-  for (const locale of Object.keys(languages)) {
-    assert.ok(work.title[locale]?.trim(), `${work.id}: ${locale} title missing`);
-    if (work.description) assert.ok(work.description[locale]?.trim(), `${work.id}: ${locale} description missing`);
-    if (work.kind === "images") assert.ok(work.alt[locale]?.trim(), `${work.id}: ${locale} alt missing`);
+const read = path => fs.readFileSync(new URL(path, root), "utf8");
+const exists = path => fs.existsSync(new URL(path, root));
+const escape = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+const entry = read("index.html");
+assert.ok(!entry.includes("<article"), "the root page should only select a language");
+const alternates = { "zh-Hans": "/zh-Hans/", "zh-Hant": "/zh-Hant/", en: "/en/", ja: "/ja/", "x-default": "/" };
+for (const [locale, home] of Object.entries(LOCALE_PATHS)) {
+  assert.equal(home, `/${locale}/`);
+  assert.ok(entry.includes(`href="${home}"`), `root missing the no-script link to ${home}`);
+  const copy = MESSAGES[locale];
+  const html = read(home.slice(1) + "index.html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  assert.ok(html.includes(`lang="${locale}"`));
+  assert.ok(html.includes(`rel="canonical" href="https://evanyang611.github.io${home}"`));
+  for (const [lang, path] of Object.entries(alternates)) {
+    const link = `hrefLang="${lang}" href="https://evanyang611.github.io${path}"`;
+    assert.ok(html.includes(link) && entry.includes(link), `wrong alternate for ${lang}`);
   }
-  if (work.kind === "images") assert.ok(work.width > 0 && work.height > 0, `${work.id}: intrinsic dimensions missing`);
+  assert.equal(Array.from(html.matchAll(/<h1\b/g)).length, 1);
+  assert.equal(Array.from(html.matchAll(/<article\b/g)).length, PROJECTS.length);
+  const main = html.split('<main id="main">')[1].split('</main>')[0];
+  const positions = ["intro","work","about","contact"].map(id => main.indexOf(`id="${id}"`));
+  assert.ok(positions.every((p,i) => p >= 0 && (!i || p > positions[i-1])), `${locale}: wrong section order`);
+  const intro = main.slice(positions[0],positions[1]).split("</section>")[0];
+  const about = main.slice(positions[2],positions[3]);
+  const textNodes = intro.split(">").slice(1).map(part => part.split("<")[0].trim()).filter(Boolean);
+  assert.deepEqual(textNodes, ["Evan Yang",escape(copy.profile.role),"Shanghai, China","yqh611@gmail.com"]);
+  assert.ok(main.includes(`id="work-title">${escape(copy.work.title)}</h2>`));
+  assert.ok(about.includes(escape(copy.nav.about)));
+  assert.deepEqual([...about.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(match => match[1]), copy.profile.paragraphs.map(escape));
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(ids.length, new Set(ids).size, "duplicate id");
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `${locale}: broken #${id}`);
+  for (const theme of THEMES) {
+    assert.ok(html.includes(`id="work-${theme.id}"`) && html.includes(theme.title));
+    const section = html.split(`id="work-${theme.id}"`)[1].split("</section>")[0];
+    assert.deepEqual([...section.matchAll(/data-project-id="([^"]+)"/g)].map(m => m[1]), PROJECTS.filter(p => p.theme === theme.id).map(p => p.id));
+  }
+  for (const project of PROJECTS) {
+    const article = html.split(`data-project-id="${project.id}"`)[1].split("</article>")[0];
+    const item = copy.projects[project.id];
+    for (const field of ["title","product"]) assert.ok(article.includes(escape(item[field])));
+    assert.equal([...article.matchAll(/aria-haspopup="dialog"/g)].length, 2);
+    assert.ok(article.includes(`<dialog id="case-${project.id}"`));
+    assert.deepEqual([...article.matchAll(/data-view="([^"]+)"/g)].map(m => m[1]), [project.view, project.view]);
+    assert.ok(!/\/images\/[^"]*-cover\.(png|jpg)/.test(article));
+    assert.ok(exists(markFor(project.view).slice(1)));
+    const view = item.detail;
+    for (const t of [...Object.values(view.story), ...view.steps.flatMap(step => [step.title, step.body])]) assert.ok(article.includes(escape(t)), `${locale}: missing ${project.id} case text`);
+  }
+  assert.ok(!/<audio|<video|href="[^"]*\/(?:aigc|ai-agent)\//i.test(html));
+  assert.ok(html.includes("mailto:yqh611@gmail.com"));
+  for (const [, url] of html.matchAll(/(?:src|href)="(\/[^"?#]*)/g)) assert.ok(exists(url.slice(1)), `${locale}: missing ${url}`);
+  console.log(`${locale}: one profile, three themes, ${PROJECTS.length} case dialogs, anchors, links and assets verified`);
 }
-for (const [locale, dir] of Object.entries(languages)) {
-  const html = fs.readFileSync(new URL(`${dir}index.html`, root), "utf8");
-  const copy = JSON.parse(fs.readFileSync(new URL(`../src/i18n/messages/${locale}.json`, import.meta.url), "utf8"));
-  assert.match(html, new RegExp(`<html[^>]*lang="${locale}"`), `${locale}: incorrect document language`);
-  assert.ok(html.includes(copy.hero.lead.trim().replaceAll("&", "&amp;")), `${locale}: headline not rendered in static HTML`);
-  const agents = fs.readFileSync(new URL(`${dir}ai-agent/index.html`, root), "utf8");
-  assert.ok(agents.includes(`rel="canonical" href="https://evanyang611.github.io/${dir}ai-agent/"`));
-  assert.match(agents, new RegExp(`<html[^>]*lang="${locale}"`));
-  for (const { id } of PROJECTS) {
-    assert.ok(html.includes(`data-project-preview="${id}"`));
-    assert.ok(agents.includes(`data-project-id="${id}"`));
+for (const prefix of ["/", ...Object.values(LOCALE_PATHS), "/zh-CN/", "/zh-TW/"]) {
+  const home = { "/zh-CN/": "/zh-Hans/", "/zh-TW/": "/zh-Hant/" }[prefix] ?? prefix;
+  const slugs = ["aigc/", "ai-agent/"];
+  if (prefix === "/") slugs.push("portfolio/");
+  if (prefix !== home) slugs.push("");
+  for (const old of slugs) {
+    const html = read(`${prefix.slice(1)}${old}index.html`);
+    const target = home + (old === "ai-agent/" ? "#work" : "");
+    assert.ok(html.includes('name="robots" content="noindex"') && !/<article|<img|<main/.test(html));
+    assert.ok(html.includes(`http-equiv="refresh" content="0;url=${target}"`));
   }
-  for (const id of ["ai-agent", "aigc", "about"]) assert.ok(html.includes(`id="${id}"`));
-  assert.ok(html.includes(`href="/${dir}ai-agent/"`));
-  assert.ok(html.includes('href="#ai-agent"') && html.includes('href="#aigc"'));
-  for (const kind of AIGC_CATEGORIES) if (!AIGC_ARTWORKS.length) assert.ok(html.includes(`data-category-preview="${kind}"`));
-  for (const { id, title } of THEMES) {
-    assert.ok(agents.includes(`id="work-${id}"`) && agents.includes(title), `${locale}: missing theme ${id}`);
-    assert.equal(PROJECTS.filter(project => project.theme === id).length, id === "investors" ? 2 : 1, `${id}: unexpected curated works`);
-  }
-  assert.ok(!html.includes('href="#writing"') && !html.includes('id="writing"'), `${locale}: removed blog section returned`);
-  assert.equal([...html.matchAll(/href="mailto:yqh611@gmail\.com"/g)].length, 2, `${locale}: contact actions must use the current Gmail address`);
-  assert.ok(!html.includes("yqh611@126.com"), `${locale}: old email address returned`);
-  assert.ok(html.includes('src="/brand/evan-logo.png"'), `${locale}: navigation logo missing`);
-  assert.ok(html.includes('href="/brand/favicon.png"'), `${locale}: brand favicon missing`);
-  for (const alternate of ["zh-Hans", "zh-Hant", "en", "ja"]) assert.ok(html.includes(`hrefLang="${alternate}"`), `${locale}: missing alternate ${alternate}`);
-  for (const [, src] of html.matchAll(/(?:src|href)="([^"?#]+)(?:[?#][^"]*)?"/g)) {
-    if (!src.startsWith("/") || src === "/" || src.endsWith("/")) continue;
-    assert.ok(fs.existsSync(new URL(src.slice(1), root)), `${locale}: missing local resource ${src}`);
-  }
-  const galleryPath = `${dir}aigc/`;
-  assert.ok(html.includes(`href="/${galleryPath}"`), `${locale}: gallery entry missing`);
-  const gallery = fs.readFileSync(new URL(`${galleryPath}index.html`, root), "utf8");
-  assert.match(gallery, new RegExp(`<html[^>]*lang="${locale}"`));
-  assert.ok(gallery.includes(copy.gallery.title), `${locale}: gallery heading missing`);
-  assert.ok(gallery.includes(`rel="canonical" href="https://evanyang611.github.io/${galleryPath}"`), `${locale}: gallery canonical missing`);
-  for (const kind of AIGC_CATEGORIES) {
-    assert.ok(gallery.includes(`id="${kind}"`), `${locale}: missing ${kind} room`);
-    assert.equal(gallery.includes(`data-empty-exhibit="${kind}"`), !AIGC_ARTWORKS.some(work => work.kind === kind), `${locale}: ${kind} empty state does not match its media`);
-  }
-  for (const work of AIGC_ARTWORKS) {
-    assert.ok(html.includes(`data-artwork-preview="${work.id}"`), `${locale}: artwork preview missing`);
-    assert.ok(gallery.includes(`data-artwork-id="${work.id}"`), `${locale}: artwork missing`);
-    const escaped = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("'", "&#x27;");
-    if (work.kind !== "images") assert.ok(html.includes(escaped(work.title[locale])) && gallery.includes(escaped(work.title[locale])), `${locale}: artwork title missing`);
-    if (work.kind === "images") assert.ok(gallery.includes(`alt="${escaped(work.alt[locale])}"`) && gallery.includes(`src="${work.src}"`), `${locale}: artwork image/alt missing`);
-  }
-  for (const [kind, tag] of [["videos", "video"], ["music", "audio"]]) {
-    if (!AIGC_ARTWORKS.some(work => work.kind === kind)) assert.ok(!new RegExp(`<${tag}\\b`).test(gallery), `${locale}: ${tag} player rendered without media`);
-  }
-  if (!AIGC_ARTWORKS.length) {
-    assert.ok(!/<(?:video|audio)\b/.test(gallery), `${locale}: player rendered without media`);
-    assert.ok(!gallery.includes('data-artwork-id="'), `${locale}: fake artwork rendered`);
-  }
-  assert.ok(!gallery.includes("autoplay"), `${locale}: gallery must not autoplay`);
-  console.log(`${locale}: ${AIGC_ARTWORKS.length} approved artworks, localized previews, empty rooms and media boundaries verified`);
-  console.log(`${locale}: home previews, AI Agent collection, four projects, three themes and metadata verified`);
 }
-assert.ok(!fs.existsSync(new URL("blogs/", root)), "old blog assets copied into standalone portfolio");
-assert.ok(!fs.existsSync(new URL("portfolio/fonts/", root)), "old nested asset path copied into standalone portfolio");
-console.log(`Standalone export verified at ${path.resolve("out")}`);
+assert.ok(!exists("aigc/images/") && !exists("aigc/sources.json"), "retired gallery assets are still published");
+console.log("Old shared URLs contain only redirects. Gallery media excluded.");

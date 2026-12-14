@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 3 60 42">
+  <defs>
+    <mask id="logicduo-mark-left-static" maskUnits="userSpaceOnUse">
+      <circle cx="27" cy="24" r="20" fill="white"/>
+      <circle cx="45" cy="24" r="20" fill="black"/>
+    </mask>
+    <mask id="logicduo-mark-right-static" maskUnits="userSpaceOnUse">
+      <circle cx="45" cy="24" r="20" fill="white"/>
+      <circle cx="27" cy="24" r="20" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="6" y="3" width="60" height="42" fill="#1e293b" mask="url(#logicduo-mark-left-static)"/>
+  <rect x="6" y="3" width="60" height="42" fill="#4a7cf6" mask="url(#logicduo-mark-right-static)"/>
+</svg>
